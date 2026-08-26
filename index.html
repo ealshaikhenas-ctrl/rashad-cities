@@ -1,1 +1,1774 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+<title>مدن رشاد التفاعلية</title>
+
+<style>
+
+:root{
+  --navy:#17344a;
+  --navy2:#2c536d;
+  --gold:#d3aa45;
+  --green:#2f7e3a;
+  --green2:#4c9b58;
+  --cream:#fffaf0;
+  --muted:#6d7880;
+  --locked:rgba(25,34,40,.88);
+  --shadow:0 16px 38px rgba(15,35,48,.22);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Tahoma,Arial,sans-serif;
+  background:#e9efee;
+  color:#17324a;
+}
+
+/* =========================
+   رأس الصفحة
+========================= */
+
+.topbar{
+  background:linear-gradient(
+    135deg,
+    var(--navy),
+    var(--navy2)
+  );
+
+  color:#fff;
+  padding:17px 4%;
+  box-shadow:0 6px 20px rgba(0,0,0,.18);
+}
+
+.topbar-inner{
+  max-width:1450px;
+  margin:auto;
+}
+
+.topbar h1{
+  margin:0 0 5px;
+  font-size:29px;
+}
+
+.topbar p{
+  margin:0;
+  color:#dce7ed;
+}
+
+
+/* =========================
+   الحاوية
+========================= */
+
+.wrap{
+  max-width:1450px;
+  margin:20px auto 45px;
+  padding:0 16px;
+}
+
+
+/* =========================
+   بطاقة معلومات المدينة
+========================= */
+
+.hero{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.identity,
+.stats{
+  background:rgba(255,255,255,.97);
+  border:1px solid #ddd5c5;
+  border-radius:23px;
+  box-shadow:var(--shadow);
+}
+
+.identity{
+  padding:20px 23px;
+}
+
+.identity h2{
+  margin:0 0 7px;
+  font-size:29px;
+}
+
+.slogan{
+  color:var(--muted);
+  font-size:16px;
+}
+
+
+/* =========================
+   شريط التوسع
+========================= */
+
+.progress-head{
+  display:flex;
+  justify-content:space-between;
+  margin:16px 0 7px;
+  color:#62717a;
+  font-size:13px;
+}
+
+.progress{
+  height:10px;
+  background:#e7e2d8;
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  width:0;
+
+  background:linear-gradient(
+    90deg,
+    #559041,
+    #8bb56e
+  );
+
+  transition:width .6s ease;
+}
+
+
+/* =========================
+   الإحصاءات
+========================= */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  overflow:hidden;
+}
+
+.stat{
+  text-align:center;
+  padding:18px 8px;
+  border-left:1px solid #eee3d2;
+}
+
+.stat:last-child{
+  border-left:0;
+}
+
+.stat b{
+  display:block;
+  font-size:26px;
+  color:#9c761c;
+  margin-bottom:4px;
+}
+
+
+/* =========================
+   الخريطة
+========================= */
+
+.map-scroll{
+  width:100%;
+  overflow:hidden;
+  border-radius:28px;
+}
+
+.map-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:3 / 2;
+
+  border-radius:28px;
+  overflow:hidden;
+
+  box-shadow:var(--shadow);
+  border:1px solid #afc2c3;
+
+  background:#174e69;
+}
+
+
+/* الصورة الأصلية */
+
+.city-image{
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  object-fit:fill;
+
+  display:block;
+
+  user-select:none;
+  pointer-events:none;
+}
+
+
+/* تظليل خفيف فقط */
+
+.city-overlay{
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.02),
+      rgba(0,0,0,.07)
+    );
+
+  pointer-events:none;
+}
+
+
+/* =========================
+   عنوان المدينة فوق الخريطة
+========================= */
+
+.city-title{
+  position:absolute;
+  z-index:30;
+
+  top:2.2%;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  background:rgba(255,250,240,.96);
+
+  border:2px solid var(--gold);
+
+  border-radius:19px;
+
+  padding:10px 24px;
+
+  min-width:300px;
+
+  text-align:center;
+
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+
+.city-title strong{
+  display:block;
+  font-size:23px;
+}
+
+.city-title small{
+  color:#69767d;
+}
+
+
+/* =========================
+   مناطق المدينة
+========================= */
+
+.hotspot{
+  position:absolute;
+  z-index:25;
+
+  width:15.5%;
+
+  transform:translate(
+    -50%,
+    -50%
+  );
+
+  cursor:pointer;
+}
+
+
+/* رمز المنطقة */
+
+.pin{
+  width:45px;
+  height:45px;
+
+  margin:0 auto 6px;
+
+  border-radius:14px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:26px;
+
+  background:rgba(255,255,255,.95);
+
+  box-shadow:
+    0 8px 18px rgba(0,0,0,.35);
+
+  border:1px solid rgba(255,255,255,.8);
+}
+
+
+/* البطاقة */
+
+.badge{
+  background:var(--locked);
+
+  color:#fff;
+
+  border-radius:14px;
+
+  padding:10px 9px;
+
+  text-align:center;
+
+  border:
+    1px solid
+    rgba(255,255,255,.15);
+
+  box-shadow:
+    0 11px 24px
+    rgba(0,0,0,.40);
+
+  backdrop-filter:blur(4px);
+
+  transition:.2s;
+}
+
+
+.hotspot:hover .badge{
+  transform:translateY(-3px);
+}
+
+
+.badge h3{
+  margin:0 0 5px;
+
+  font-size:15px;
+
+  white-space:nowrap;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+}
+
+.badge small{
+  color:#edf2f4;
+  font-size:11px;
+}
+
+.status{
+  display:inline-block;
+
+  margin-top:6px;
+
+  padding:3px 8px;
+
+  border-radius:999px;
+
+  background:
+    rgba(255,255,255,.15);
+
+  font-size:10px;
+}
+
+
+/* المنطقة المغلقة */
+
+.hotspot.locked .pin{
+  filter:grayscale(.85);
+  opacity:.88;
+}
+
+
+/* المنطقة المفتوحة */
+
+.hotspot.open .badge{
+
+  background:linear-gradient(
+    135deg,
+    rgba(38,113,49,.97),
+    rgba(72,150,79,.95)
+  );
+
+  border-color:#a7d7a6;
+}
+
+.hotspot.open .pin{
+  box-shadow:
+    0 0 0 4px
+    rgba(211,170,69,.40),
+    0 9px 20px
+    rgba(0,0,0,.35);
+}
+
+
+/* =========================
+   مواقع المناطق العشر
+   فوق صورتك الحالية
+========================= */
+
+/* مركز الاستشارات */
+.h1{
+  left:16%;
+  top:31%;
+}
+
+/* حي الأسرة */
+.h2{
+  left:37%;
+  top:31%;
+}
+
+/* مقر المدينة */
+.h3{
+  left:59%;
+  top:29%;
+}
+
+/* مختبر الابتكار */
+.h4{
+  left:83%;
+  top:31%;
+}
+
+/* منطقة الشراكات */
+.h5{
+  left:19%;
+  top:55%;
+}
+
+/* المنطقة المركزية */
+.h6{
+  left:49%;
+  top:54%;
+}
+
+/* أكاديمية رشاد */
+.h7{
+  left:78%;
+  top:55%;
+}
+
+/* برج التميز */
+.h8{
+  left:17%;
+  top:78%;
+}
+
+/* حديقة الأثر */
+.h9{
+  left:78%;
+  top:78%;
+}
+
+/* بوابة المملكة */
+.h10{
+  left:49%;
+  top:80%;
+}
+
+
+/* =========================
+   سجل الإنجازات
+========================= */
+
+.log{
+  margin-top:18px;
+
+  background:#fff;
+
+  border-radius:23px;
+
+  padding:18px;
+
+  box-shadow:var(--shadow);
+
+  border:1px solid #ddd5c5;
+}
+
+.log h3{
+  margin:0 0 14px;
+}
+
+.log-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(4,1fr);
+
+  gap:10px;
+}
+
+.entry{
+  border:1px solid #e5e5e5;
+
+  border-radius:14px;
+
+  padding:12px;
+
+  background:#fbfcfc;
+}
+
+.entry b{
+  display:block;
+  margin-bottom:4px;
+}
+
+.entry span{
+  color:#a37815;
+}
+
+
+/* =========================
+   نافذة تفاصيل المنطقة
+========================= */
+
+.modal{
+  display:none;
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:100;
+
+  background:rgba(0,0,0,.65);
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:20px;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.modal-card{
+  width:min(
+    520px,
+    100%
+  );
+
+  background:#fff;
+
+  border-radius:22px;
+
+  padding:24px;
+
+  box-shadow:
+    0 25px 70px
+    rgba(0,0,0,.40);
+}
+
+.modal-card button{
+  float:left;
+
+  border:0;
+
+  width:36px;
+  height:36px;
+
+  border-radius:50%;
+
+  cursor:pointer;
+
+  font-size:19px;
+}
+
+
+/* =========================
+   الأخطاء
+========================= */
+
+.error{
+  display:none;
+
+  margin-top:11px;
+
+  padding:10px 12px;
+
+  border-radius:12px;
+
+  background:#fff0f0;
+
+  color:#8a2525;
+
+  border:1px solid #e5bbbb;
+}
+
+
+/* =========================
+   الجوال
+========================= */
+
+@media(max-width:900px){
+
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  /*
+    بدل ضغط الخريطة وتصغير النصوص،
+    نحتفظ بجودتها ونسمح بالسحب أفقيًا.
+  */
+
+  .map-scroll{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  .map-frame{
+    width:1050px;
+    min-width:1050px;
+
+    aspect-ratio:3 / 2;
+  }
+
+  .log-grid{
+    grid-template-columns:
+      1fr 1fr;
+  }
+}
+
+
+@media(max-width:620px){
+
+  .topbar h1{
+    font-size:24px;
+  }
+
+  .stats{
+    grid-template-columns:
+      repeat(3,1fr);
+  }
+
+  .stat{
+    padding:
+      11px 4px;
+  }
+
+  .stat b{
+    font-size:20px;
+  }
+
+  .identity h2{
+    font-size:23px;
+  }
+
+  .map-frame{
+    width:1000px;
+    min-width:1000px;
+  }
+
+  .log-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header class="topbar">
+
+  <div class="topbar-inner">
+
+    <h1>
+      🏙️ مدن رشاد
+    </h1>
+
+    <p>
+      كل مفتاح خطوة نحو مدينة أكثر أثرًا
+    </p>
+
+  </div>
+
+</header>
+
+
+<main class="wrap">
+
+
+<!-- معلومات المدينة -->
+
+<section class="hero">
+
+
+  <div class="identity">
+
+    <h2 id="cityName">
+      جارٍ تحميل المدينة…
+    </h2>
+
+    <div
+      id="slogan"
+      class="slogan">
+    </div>
+
+
+    <div class="progress-head">
+
+      <span>
+        التوسع العمراني للمدينة
+      </span>
+
+      <span id="expansionText">
+        0%
+      </span>
+
+    </div>
+
+
+    <div class="progress">
+
+      <span id="progressBar"></span>
+
+    </div>
+
+
+    <div
+      id="loadError"
+      class="error">
+    </div>
+
+  </div>
+
+
+
+  <div class="stats">
+
+
+    <div class="stat">
+
+      <b id="keys">
+        0
+      </b>
+
+      🔑 المفاتيح
+
+    </div>
+
+
+    <div class="stat">
+
+      <b id="opened">
+        0/10
+      </b>
+
+      🏙️ المناطق المفتوحة
+
+    </div>
+
+
+    <div class="stat">
+
+      <b id="rank">
+        -
+      </b>
+
+      🏆 المركز
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+
+<!-- خريطة المدينة -->
+
+<div class="map-scroll">
+
+<section class="map-frame">
+
+
+  <!-- صورة مدينتك من Google Drive -->
+
+  <img
+  id="cityBackground"
+  class="city-image"
+  src="city.jpg"
+  alt="خريطة مدينة رشاد">
+
+
+  <div class="city-overlay"></div>
+
+
+
+  <div class="city-title">
+
+    <strong id="mapCityName">
+      مدينة رشاد
+    </strong>
+
+    <small>
+      خريطة التوسع التفاعلية
+    </small>
+
+  </div>
+
+
+
+  <div id="districts"></div>
+
+
+</section>
+
+</div>
+
+
+
+<!-- سجل الإنجازات -->
+
+<section class="log">
+
+  <h3>
+    📜 سجل إنجازات المدينة
+  </h3>
+
+  <div
+    id="log"
+    class="log-grid">
+
+    <div class="entry">
+      جارٍ تحميل الإنجازات…
+    </div>
+
+  </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- نافذة المنطقة -->
+
+<div
+  class="modal"
+  id="modal">
+
+  <div class="modal-card">
+
+    <button
+      type="button"
+      onclick="closeModal()">
+
+      ×
+
+    </button>
+
+    <div id="modalBody"></div>
+
+  </div>
+
+</div>
+
+
+
+<script>
+
+/* =========================
+   المجموعة الحالية
+========================= */
+
+const GROUP_ID =
+  new URLSearchParams(
+    window.location.search
+  ).get('group') || 'G01';
+
+
+
+/* =========================
+   أيقونات احتياطية
+========================= */
+
+const fallbackIcons = {
+
+  'مقر المدينة':
+    '🏛️',
+
+  'حي الأسرة':
+    '🏡',
+
+  'مركز الاستشارات':
+    '💬',
+
+  'أكاديمية رشاد':
+    '🎓',
+
+  'منطقة الشراكات':
+    '🤝',
+
+  'مختبر الابتكار':
+    '💡',
+
+  'حديقة الأثر':
+    '🌱',
+
+  'برج التميز':
+    '🏆',
+
+  'المنطقة المركزية':
+    '🏙️',
+
+  'بوابة المملكة':
+    '🗺️'
+
+};
+
+
+
+/* =========================
+   تنظيف النص
+========================= */
+
+function txt(
+  value,
+  fallback = ''
+){
+
+  if(
+    value === null ||
+    value === undefined ||
+    String(value).trim() === ''
+  ){
+
+    return fallback;
+
+  }
+
+  return String(value);
+
+}
+
+
+
+/* =========================
+   تحميل المدينة
+========================= */
+
+const API_URL =
+  'https://script.google.com/macros/s/AKfycbx-6WFmmbU7o7cbH4ky6hveLH_gEJ2toP2MTDNhaUcqJfTrKli5nAhK3qeA-ABh8XoSLA/exec';
+
+
+function loadCity() {
+
+  const script =
+    document.createElement(
+      'script'
+    );
+
+
+  script.src =
+
+    API_URL
+
+    + '?api=city'
+
+    + '&group='
+
+    + encodeURIComponent(
+        GROUP_ID
+      )
+
+    + '&callback=renderCity'
+
+    + '&t='
+    + Date.now();
+
+
+  script.onerror =
+    function() {
+
+      showError({
+        message:
+          'تعذر الاتصال ببيانات المدينة'
+      });
+
+    };
+
+
+  document.body
+    .appendChild(
+      script
+    );
+}
+
+
+
+/* =========================
+   عرض بيانات المدينة
+========================= */
+
+function renderCity(data){
+
+  const group =
+    data && data.group
+      ? data.group
+      : {};
+
+  const summary =
+    data && data.summary
+      ? data.summary
+      : {};
+
+  const areas =
+    data &&
+    Array.isArray(data.areas)
+      ? data.areas
+      : [];
+
+  const logs =
+    data &&
+    Array.isArray(data.logs)
+      ? data.logs
+      : [];
+
+
+  const label =
+
+    txt(
+      group['الشعار'],
+      '🏙️'
+    )
+
+    + ' '
+
+    +
+
+    txt(
+      group['اسم المدينة'],
+      'مدينة رشاد'
+    );
+
+
+  document
+    .getElementById(
+      'cityName'
+    )
+    .textContent =
+      label;
+
+
+  document
+    .getElementById(
+      'mapCityName'
+    )
+    .textContent =
+      label;
+
+
+  document
+    .getElementById(
+      'slogan'
+    )
+    .textContent =
+
+      txt(
+        group['العبارة'],
+        'نبني الوعي ونصنع الأثر'
+      );
+
+
+  document
+    .getElementById(
+      'keys'
+    )
+    .textContent =
+
+      Number(
+        summary.keys || 0
+      );
+
+
+  document
+    .getElementById(
+      'opened'
+    )
+    .textContent =
+
+      Number(
+        summary.opened || 0
+      )
+
+      + '/'
+
+      +
+
+      (
+        areas.length ||
+        10
+      );
+
+
+  document
+    .getElementById(
+      'rank'
+    )
+    .textContent =
+
+      txt(
+        summary.rank,
+        '-'
+      );
+
+
+
+  /* نسبة التوسع */
+
+  let expansion =
+
+    parseInt(
+
+      String(
+        summary.expansion || ''
+      )
+      .replace(
+        '%',
+        ''
+      ),
+
+      10
+    );
+
+
+  if(
+    isNaN(
+      expansion
+    )
+  ){
+
+    expansion =
+
+      areas.length
+
+      ?
+
+      Math.round(
+
+        Number(
+          summary.opened || 0
+        )
+
+        /
+
+        areas.length
+
+        *
+
+        100
+      )
+
+      :
+
+      0;
+  }
+
+
+  expansion =
+
+    Math.max(
+
+      0,
+
+      Math.min(
+        100,
+        expansion
+      )
+    );
+
+
+  document
+    .getElementById(
+      'expansionText'
+    )
+    .textContent =
+
+      expansion +
+      '%';
+
+
+  document
+    .getElementById(
+      'progressBar'
+    )
+    .style.width =
+
+      expansion +
+      '%';
+
+
+  renderAreas(
+    areas
+  );
+
+
+  renderLogs(
+    logs
+  );
+
+}
+
+
+
+/* =========================
+   رسم المناطق العشر
+========================= */
+
+function renderAreas(
+  areas
+){
+
+  const root =
+
+    document
+      .getElementById(
+        'districts'
+      );
+
+
+  if(
+    !areas.length
+  ){
+
+    root.innerHTML =
+
+      '<div style="' +
+
+      'position:absolute;' +
+
+      'z-index:50;' +
+
+      'right:20px;' +
+
+      'top:20px;' +
+
+      'background:white;' +
+
+      'padding:12px;' +
+
+      'border-radius:12px;' +
+
+      '">' +
+
+      'لا توجد مناطق مسجلة' +
+
+      '</div>';
+
+    return;
+  }
+
+
+
+  root.innerHTML =
+
+    areas
+      .slice(
+        0,
+        10
+      )
+
+      .map(
+        function(
+          area,
+          index
+        ){
+
+          const open =
+
+            txt(
+              area.state
+            )
+
+            ===
+
+            'مفتوحة';
+
+
+          const name =
+
+            txt(
+              area.name,
+              'منطقة'
+            );
+
+
+          const icon =
+
+            txt(
+
+              area.icon,
+
+              fallbackIcons[
+                name
+              ]
+
+              ||
+
+              '🏢'
+            );
+
+
+          const required =
+
+            Number(
+              area.required ||
+              0
+            );
+
+
+          const encoded =
+
+            encodeURIComponent(
+
+              JSON.stringify(
+                area
+              )
+            );
+
+
+          return `
+
+          <article
+
+            class="
+              hotspot
+              h${index + 1}
+              ${open ? 'open' : 'locked'}
+            "
+
+            onclick="
+              showArea(
+                decodeURIComponent(
+                  '${encoded}'
+                )
+              )
+            ">
+
+
+            <div class="pin">
+
+              ${icon}
+
+            </div>
+
+
+            <div class="badge">
+
+
+              <h3>
+
+                ${name}
+
+              </h3>
+
+
+              <small>
+
+                ${
+                  open
+
+                  ?
+
+                  'تم افتتاح المرفق'
+
+                  :
+
+                  'يتطلب ' +
+                  required +
+                  ' مفتاح'
+                }
+
+              </small>
+
+
+              <div class="status">
+
+                ${
+                  open
+
+                  ?
+
+                  'مفتوحة ✓'
+
+                  :
+
+                  'مغلقة 🔒'
+                }
+
+              </div>
+
+
+            </div>
+
+
+          </article>
+
+          `;
+
+        }
+
+      )
+
+      .join('');
+
+}
+
+
+
+/* =========================
+   سجل الإنجازات
+========================= */
+
+function renderLogs(
+  logs
+){
+
+  const root =
+
+    document
+      .getElementById(
+        'log'
+      );
+
+
+  if(
+    !logs.length
+  ){
+
+    root.innerHTML = `
+
+      <div class="entry">
+
+        <b>
+          لم تُسجّل إنجازات بعد
+        </b>
+
+        <span>
+          المدينة تنتظر أول إنجاز ✨
+        </span>
+
+      </div>
+
+    `;
+
+    return;
+  }
+
+
+  root.innerHTML =
+
+    logs.map(
+
+      function(item){
+
+        return `
+
+        <div class="entry">
+
+          <b>
+
+            ${
+              txt(
+                item['الوصف'],
+                'إنجاز جديد'
+              )
+            }
+
+          </b>
+
+
+          <span>
+
+            +${
+              Number(
+                item['المفاتيح']
+                ||
+                0
+              )
+            }
+
+            🔑
+
+          </span>
+
+
+        </div>
+
+        `;
+
+      }
+
+    ).join('');
+
+}
+
+
+
+/* =========================
+   تفاصيل المنطقة
+========================= */
+
+function showArea(
+  json
+){
+
+  try{
+
+    const area =
+      JSON.parse(
+        json
+      );
+
+
+    const open =
+
+      txt(
+        area.state
+      )
+
+      ===
+
+      'مفتوحة';
+
+
+    const name =
+
+      txt(
+        area.name,
+        'منطقة'
+      );
+
+
+    const icon =
+
+      txt(
+
+        area.icon,
+
+        fallbackIcons[
+          name
+        ]
+
+        ||
+
+        '🏢'
+      );
+
+
+    document
+      .getElementById(
+        'modalBody'
+      )
+      .innerHTML = `
+
+      <div
+        style="
+          font-size:54px;
+        ">
+
+        ${icon}
+
+      </div>
+
+
+      <h2>
+
+        ${name}
+
+      </h2>
+
+
+      <p>
+
+        <b>
+          الحالة:
+        </b>
+
+        ${
+          open
+
+          ?
+
+          'مفتوحة ✓'
+
+          :
+
+          'مغلقة 🔒'
+        }
+
+      </p>
+
+
+      <p>
+
+        <b>
+          متطلبات الافتتاح:
+        </b>
+
+        ${
+          Number(
+            area.required ||
+            0
+          )
+        }
+
+        مفتاح
+
+      </p>
+
+
+      <p>
+
+        ${
+          txt(
+            area.description,
+            ''
+          )
+        }
+
+      </p>
+
+    `;
+
+
+    document
+      .getElementById(
+        'modal'
+      )
+      .classList
+      .add(
+        'show'
+      );
+
+
+  }
+  catch(error){
+
+    console.error(
+      error
+    );
+
+  }
+
+}
+
+
+
+/* =========================
+   إغلاق النافذة
+========================= */
+
+function closeModal(){
+
+  document
+    .getElementById(
+      'modal'
+    )
+    .classList
+    .remove(
+      'show'
+    );
+
+}
+
+
+document
+  .getElementById(
+    'modal'
+  )
+  .addEventListener(
+
+    'click',
+
+    function(event){
+
+      if(
+        event.target ===
+        event.currentTarget
+      ){
+
+        closeModal();
+
+      }
+
+    }
+
+  );
+
+
+
+/* =========================
+   عرض الأخطاء
+========================= */
+
+function showError(
+  error
+){
+
+  const box =
+
+    document
+      .getElementById(
+        'loadError'
+      );
+
+
+  box.style.display =
+    'block';
+
+
+  box.textContent =
+
+    'تعذر تحميل بيانات المدينة: '
+
+    +
+
+    (
+      error &&
+      error.message
+
+      ?
+
+      error.message
+
+      :
+
+      error
+    );
+
+}
+
+
+
+/* =========================
+   التشغيل
+========================= */
+
+loadCity();
+
+</script>
+
+
+</body>
+</html>
