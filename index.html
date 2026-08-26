@@ -1,8 +1,14 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
+
 <head>
+
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+>
 
 <title>مدن رشاد التفاعلية</title>
 
@@ -12,9 +18,6 @@
   --navy:#17344a;
   --navy2:#2c536d;
   --gold:#d3aa45;
-  --green:#2f7e3a;
-  --green2:#4c9b58;
-  --cream:#fffaf0;
   --muted:#6d7880;
   --locked:rgba(25,34,40,.88);
   --shadow:0 16px 38px rgba(15,35,48,.22);
@@ -24,7 +27,8 @@
   box-sizing:border-box;
 }
 
-html,body{
+html,
+body{
   margin:0;
   padding:0;
 }
@@ -35,1386 +39,2702 @@ body{
   color:#17324a;
 }
 
-/* رأس الصفحة */
+
+/* =================================
+   رأس الصفحة
+================================= */
 
 .topbar{
-  background:linear-gradient(135deg,var(--navy),var(--navy2));
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--navy),
+      var(--navy2)
+    );
+
   color:#fff;
+
   padding:17px 4%;
-  box-shadow:0 6px 20px rgba(0,0,0,.18);
+
+  box-shadow:
+    0 6px 20px
+    rgba(0,0,0,.18);
 }
 
+
 .topbar-inner{
+
   max-width:1450px;
+
   margin:auto;
 }
 
+
 .topbar h1{
+
   margin:0 0 5px;
+
   font-size:29px;
 }
 
+
 .topbar p{
+
   margin:0;
+
   color:#dce7ed;
 }
 
-/* الحاوية */
+
+/* =================================
+   الحاوية
+================================= */
 
 .wrap{
+
   max-width:1450px;
-  margin:20px auto 45px;
-  padding:0 16px;
+
+  margin:
+    20px auto
+    45px;
+
+  padding:
+    0 16px;
 }
 
-/* معلومات المدينة */
+
+/* =================================
+   معلومات المدينة
+================================= */
 
 .hero{
+
   display:grid;
-  grid-template-columns:1.15fr .85fr;
+
+  grid-template-columns:
+    1.15fr
+    .85fr;
+
   gap:15px;
+
   margin-bottom:18px;
 }
 
+
 .identity,
 .stats{
-  background:rgba(255,255,255,.97);
-  border:1px solid #ddd5c5;
-  border-radius:23px;
-  box-shadow:var(--shadow);
+
+  background:
+    rgba(255,255,255,.97);
+
+  border:
+    1px solid
+    #ddd5c5;
+
+  border-radius:
+    23px;
+
+  box-shadow:
+    var(--shadow);
 }
+
 
 .identity{
-  padding:20px 23px;
+
+  padding:
+    20px
+    23px;
 }
+
 
 .identity h2{
-  margin:0 0 7px;
-  font-size:29px;
+
+  margin:
+    0 0 7px;
+
+  font-size:
+    29px;
 }
+
 
 .slogan{
-  color:var(--muted);
-  font-size:16px;
+
+  color:
+    var(--muted);
+
+  font-size:
+    16px;
 }
 
-/* شريط التوسع */
+
+/* =================================
+   شريط التوسع
+================================= */
 
 .progress-head{
+
   display:flex;
-  justify-content:space-between;
-  margin:16px 0 7px;
+
+  justify-content:
+    space-between;
+
+  margin:
+    16px 0 7px;
+
   color:#62717a;
-  font-size:13px;
+
+  font-size:
+    13px;
 }
+
 
 .progress{
-  height:10px;
-  background:#e7e2d8;
-  border-radius:999px;
+
+  height:
+    10px;
+
+  background:
+    #e7e2d8;
+
+  border-radius:
+    999px;
+
   overflow:hidden;
 }
+
 
 .progress span{
+
   display:block;
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,#559041,#8bb56e);
-  transition:width .6s ease;
+
+  height:
+    100%;
+
+  width:
+    0;
+
+  background:
+    linear-gradient(
+      90deg,
+      #559041,
+      #8bb56e
+    );
+
+  transition:
+    width .6s ease;
 }
 
-/* الإحصاءات */
+
+/* =================================
+   الإحصاءات
+================================= */
 
 .stats{
+
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+
+  grid-template-columns:
+    repeat(3,1fr);
+
   overflow:hidden;
 }
 
+
 .stat{
+
   text-align:center;
-  padding:18px 8px;
-  border-left:1px solid #eee3d2;
+
+  padding:
+    18px 8px;
+
+  border-left:
+    1px solid
+    #eee3d2;
 }
 
+
 .stat:last-child{
+
   border-left:0;
 }
 
+
 .stat b{
+
   display:block;
-  font-size:26px;
+
+  font-size:
+    26px;
+
   color:#9c761c;
-  margin-bottom:4px;
+
+  margin-bottom:
+    4px;
 }
 
-/* الخريطة */
+
+/* =================================
+   الخريطة
+================================= */
 
 .map-scroll{
+
   width:100%;
+
   overflow:hidden;
-  border-radius:28px;
+
+  border-radius:
+    28px;
 }
+
 
 .map-frame{
+
   position:relative;
+
   width:100%;
-  aspect-ratio:3 / 2;
-  border-radius:28px;
+
+  aspect-ratio:
+    3 / 2;
+
+  border-radius:
+    28px;
+
   overflow:hidden;
-  box-shadow:var(--shadow);
-  border:1px solid #afc2c3;
-  background:#174e69;
+
+  box-shadow:
+    var(--shadow);
+
+  border:
+    1px solid
+    #afc2c3;
+
+  background:
+    #174e69;
 }
+
+
+/* الصورة */
 
 .city-image{
+
   position:absolute;
+
   inset:0;
+
   width:100%;
+
   height:100%;
+
   object-fit:fill;
+
   display:block;
+
   user-select:none;
+
   pointer-events:none;
+
+  z-index:1;
 }
 
+
+/* طبقة خفيفة فوق الصورة */
+
 .city-overlay{
+
   position:absolute;
+
   inset:0;
+
+  z-index:2;
+
   background:
     linear-gradient(
       180deg,
-      rgba(0,0,0,.02),
-      rgba(0,0,0,.06)
+      rgba(0,0,0,.01),
+      rgba(0,0,0,.05)
     );
+
   pointer-events:none;
 }
 
-/* اسم المدينة فوق الخريطة */
+
+/* =================================
+   اسم المدينة
+================================= */
 
 .city-title{
+
   position:absolute;
+
   z-index:30;
+
   top:2.2%;
+
   left:50%;
-  transform:translateX(-50%);
-  background:rgba(255,250,240,.96);
-  border:2px solid var(--gold);
-  border-radius:19px;
-  padding:10px 24px;
-  min-width:300px;
+
+  transform:
+    translateX(-50%);
+
+  background:
+    rgba(255,250,240,.96);
+
+  border:
+    2px solid
+    var(--gold);
+
+  border-radius:
+    19px;
+
+  padding:
+    10px 24px;
+
+  min-width:
+    300px;
+
   text-align:center;
-  box-shadow:0 10px 24px rgba(0,0,0,.25);
+
+  box-shadow:
+    0 10px 24px
+    rgba(0,0,0,.25);
 }
+
 
 .city-title strong{
+
   display:block;
-  font-size:23px;
+
+  font-size:
+    23px;
 }
 
+
 .city-title small{
+
   color:#69767d;
 }
 
-/* نقاط المناطق */
+
+/* =================================
+   المناطق
+================================= */
 
 .hotspot{
+
   position:absolute;
+
   z-index:25;
+
   width:15.5%;
-  transform:translate(-50%,-50%);
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    );
+
   cursor:pointer;
 }
 
+
 .pin{
+
   width:45px;
+
   height:45px;
-  margin:0 auto 6px;
-  border-radius:14px;
+
+  margin:
+    0 auto 6px;
+
+  border-radius:
+    14px;
+
   display:flex;
+
   align-items:center;
+
   justify-content:center;
-  font-size:26px;
-  background:rgba(255,255,255,.95);
-  box-shadow:0 8px 18px rgba(0,0,0,.35);
-  border:1px solid rgba(255,255,255,.8);
+
+  font-size:
+    26px;
+
+  background:
+    rgba(255,255,255,.95);
+
+  box-shadow:
+    0 8px 18px
+    rgba(0,0,0,.35);
+
+  border:
+    1px solid
+    rgba(255,255,255,.8);
 }
+
 
 .badge{
-  background:var(--locked);
+
+  background:
+    var(--locked);
+
   color:#fff;
-  border-radius:14px;
-  padding:10px 9px;
+
+  border-radius:
+    14px;
+
+  padding:
+    10px 9px;
+
   text-align:center;
-  border:1px solid rgba(255,255,255,.15);
-  box-shadow:0 11px 24px rgba(0,0,0,.40);
-  backdrop-filter:blur(4px);
-  transition:.2s;
+
+  border:
+    1px solid
+    rgba(255,255,255,.15);
+
+  box-shadow:
+    0 11px 24px
+    rgba(0,0,0,.40);
+
+  backdrop-filter:
+    blur(4px);
+
+  transition:
+    .2s;
 }
+
 
 .hotspot:hover .badge{
-  transform:translateY(-3px);
+
+  transform:
+    translateY(-3px);
 }
+
 
 .badge h3{
-  margin:0 0 5px;
-  font-size:15px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+
+  margin:
+    0 0 5px;
+
+  font-size:
+    15px;
+
+  white-space:
+    nowrap;
+
+  overflow:
+    hidden;
+
+  text-overflow:
+    ellipsis;
 }
+
 
 .badge small{
+
   color:#edf2f4;
-  font-size:11px;
+
+  font-size:
+    11px;
 }
+
 
 .status{
+
   display:inline-block;
-  margin-top:6px;
-  padding:3px 8px;
-  border-radius:999px;
-  background:rgba(255,255,255,.15);
-  font-size:10px;
+
+  margin-top:
+    6px;
+
+  padding:
+    3px 8px;
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(255,255,255,.15);
+
+  font-size:
+    10px;
 }
 
-/* مفتوحة ومغلقة */
+
+/* =================================
+   مفتوحة / مغلقة
+================================= */
 
 .hotspot.locked .pin{
-  filter:grayscale(.85);
-  opacity:.88;
+
+  filter:
+    grayscale(.85);
+
+  opacity:
+    .88;
 }
 
+
 .hotspot.open .badge{
+
   background:
     linear-gradient(
       135deg,
       rgba(38,113,49,.97),
       rgba(72,150,79,.95)
     );
-  border-color:#a7d7a6;
+
+  border-color:
+    #a7d7a6;
 }
+
 
 .hotspot.open .pin{
+
   box-shadow:
-    0 0 0 4px rgba(211,170,69,.40),
-    0 9px 20px rgba(0,0,0,.35);
+
+    0 0 0 4px
+    rgba(211,170,69,.40),
+
+    0 9px 20px
+    rgba(0,0,0,.35);
 }
 
-/* أماكن المناطق */
 
-.h1{left:16%;top:31%;}
-.h2{left:37%;top:31%;}
-.h3{left:59%;top:29%;}
-.h4{left:83%;top:31%;}
-.h5{left:19%;top:55%;}
-.h6{left:49%;top:54%;}
-.h7{left:78%;top:55%;}
-.h8{left:17%;top:78%;}
-.h9{left:78%;top:78%;}
-.h10{left:49%;top:80%;}
+/* =================================
+   مواقع المناطق
+================================= */
 
-/* سجل الإنجازات */
+.h1{
+  left:16%;
+  top:31%;
+}
+
+.h2{
+  left:37%;
+  top:31%;
+}
+
+.h3{
+  left:59%;
+  top:29%;
+}
+
+.h4{
+  left:83%;
+  top:31%;
+}
+
+.h5{
+  left:19%;
+  top:55%;
+}
+
+.h6{
+  left:49%;
+  top:54%;
+}
+
+.h7{
+  left:78%;
+  top:55%;
+}
+
+.h8{
+  left:17%;
+  top:78%;
+}
+
+.h9{
+  left:78%;
+  top:78%;
+}
+
+.h10{
+  left:49%;
+  top:80%;
+}
+
+
+/* =================================
+   سجل الإنجازات
+================================= */
 
 .log{
-  margin-top:18px;
-  background:#fff;
-  border-radius:23px;
-  padding:18px;
-  box-shadow:var(--shadow);
-  border:1px solid #ddd5c5;
+
+  margin-top:
+    18px;
+
+  background:
+    #fff;
+
+  border-radius:
+    23px;
+
+  padding:
+    18px;
+
+  box-shadow:
+    var(--shadow);
+
+  border:
+    1px solid
+    #ddd5c5;
 }
+
 
 .log h3{
-  margin:0 0 14px;
+
+  margin:
+    0 0 14px;
 }
 
+
 .log-grid{
+
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+
+  grid-template-columns:
+    repeat(4,1fr);
+
   gap:10px;
 }
 
+
 .entry{
-  border:1px solid #e5e5e5;
-  border-radius:14px;
-  padding:12px;
-  background:#fbfcfc;
+
+  border:
+    1px solid
+    #e5e5e5;
+
+  border-radius:
+    14px;
+
+  padding:
+    12px;
+
+  background:
+    #fbfcfc;
 }
+
 
 .entry b{
+
   display:block;
-  margin-bottom:4px;
+
+  margin-bottom:
+    4px;
 }
+
 
 .entry span{
-  color:#a37815;
+
+  color:
+    #a37815;
 }
 
-/* نافذة التفاصيل */
+
+/* =================================
+   نافذة التفاصيل
+================================= */
 
 .modal{
+
   display:none;
+
   position:fixed;
+
   inset:0;
+
   z-index:100;
-  background:rgba(0,0,0,.65);
+
+  background:
+    rgba(0,0,0,.65);
+
   align-items:center;
+
   justify-content:center;
-  padding:20px;
+
+  padding:
+    20px;
 }
 
+
 .modal.show{
+
   display:flex;
 }
 
+
 .modal-card{
-  width:min(520px,100%);
-  background:#fff;
-  border-radius:22px;
-  padding:24px;
-  box-shadow:0 25px 70px rgba(0,0,0,.40);
+
+  width:
+    min(
+      520px,
+      100%
+    );
+
+  background:
+    #fff;
+
+  border-radius:
+    22px;
+
+  padding:
+    24px;
+
+  box-shadow:
+    0 25px 70px
+    rgba(0,0,0,.40);
 }
+
 
 .modal-card button{
+
   float:left;
+
   border:0;
+
   width:36px;
+
   height:36px;
-  border-radius:50%;
+
+  border-radius:
+    50%;
+
   cursor:pointer;
-  font-size:19px;
+
+  font-size:
+    19px;
 }
 
-/* رسالة الخطأ */
+
+/* =================================
+   الأخطاء
+================================= */
 
 .error{
+
   display:none;
-  margin-top:11px;
-  padding:10px 12px;
-  border-radius:12px;
-  background:#fff0f0;
-  color:#8a2525;
-  border:1px solid #e5bbbb;
+
+  margin-top:
+    11px;
+
+  padding:
+    10px 12px;
+
+  border-radius:
+    12px;
+
+  background:
+    #fff0f0;
+
+  color:
+    #8a2525;
+
+  border:
+    1px solid
+    #e5bbbb;
 }
 
-/* الجوال */
+
+/* =================================
+   الجوال
+================================= */
 
 @media(max-width:900px){
 
   .hero{
-    grid-template-columns:1fr;
+
+    grid-template-columns:
+      1fr;
   }
+
 
   .map-scroll{
+
     overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
+
+    -webkit-overflow-scrolling:
+      touch;
   }
+
 
   .map-frame{
-    width:1050px;
-    min-width:1050px;
-    aspect-ratio:3 / 2;
+
+    width:
+      1050px;
+
+    min-width:
+      1050px;
+
+    aspect-ratio:
+      3 / 2;
   }
 
+
   .log-grid{
-    grid-template-columns:1fr 1fr;
+
+    grid-template-columns:
+      1fr 1fr;
   }
+
 }
+
 
 @media(max-width:620px){
 
   .topbar h1{
-    font-size:24px;
+
+    font-size:
+      24px;
   }
+
 
   .stats{
-    grid-template-columns:repeat(3,1fr);
+
+    grid-template-columns:
+      repeat(3,1fr);
   }
+
 
   .stat{
-    padding:11px 4px;
+
+    padding:
+      11px 4px;
   }
+
 
   .stat b{
-    font-size:20px;
+
+    font-size:
+      20px;
   }
+
 
   .identity h2{
-    font-size:23px;
+
+    font-size:
+      23px;
   }
+
 
   .map-frame{
-    width:1000px;
-    min-width:1000px;
+
+    width:
+      1000px;
+
+    min-width:
+      1000px;
   }
 
+
   .log-grid{
-    grid-template-columns:1fr;
+
+    grid-template-columns:
+      1fr;
   }
+
 }
 
 </style>
+
 </head>
+
 
 <body>
 
+
 <header class="topbar">
 
-  <div class="topbar-inner">
+<div class="topbar-inner">
 
-    <h1>🏙️ مدن رشاد</h1>
+<h1>
+🏙️ مدن رشاد
+</h1>
 
-    <p>
-      كل مفتاح خطوة نحو مدينة أكثر أثرًا
-    </p>
+<p>
+كل مفتاح خطوة نحو مدينة أكثر أثرًا
+</p>
 
-  </div>
+</div>
 
 </header>
 
+
 <main class="wrap">
+
 
 <section class="hero">
 
-  <div class="identity">
 
-    <h2 id="cityName">
-      جارٍ تحميل المدينة…
-    </h2>
+<div class="identity">
 
-    <div id="slogan" class="slogan"></div>
+<h2 id="cityName">
+جارٍ تحميل المدينة…
+</h2>
 
-    <div class="progress-head">
+<div
+id="slogan"
+class="slogan">
+</div>
 
-      <span>
-        التوسع العمراني للمدينة
-      </span>
 
-      <span id="expansionText">
-        0%
-      </span>
+<div class="progress-head">
 
-    </div>
+<span>
+التوسع العمراني للمدينة
+</span>
 
-    <div class="progress">
-      <span id="progressBar"></span>
-    </div>
+<span id="expansionText">
+0%
+</span>
 
-    <div id="loadError" class="error"></div>
+</div>
 
-  </div>
 
-  <div class="stats">
+<div class="progress">
 
-    <div class="stat">
-      <b id="keys">0</b>
-      🔑 المفاتيح
-    </div>
+<span id="progressBar"></span>
 
-    <div class="stat">
-      <b id="opened">0/10</b>
-      🏙️ المناطق المفتوحة
-    </div>
+</div>
 
-    <div class="stat">
-      <b id="rank">-</b>
-      🏆 المركز
-    </div>
 
-  </div>
+<div
+id="loadError"
+class="error">
+</div>
+
+</div>
+
+
+<div class="stats">
+
+
+<div class="stat">
+
+<b id="keys">
+0
+</b>
+
+🔑 المفاتيح
+
+</div>
+
+
+<div class="stat">
+
+<b id="opened">
+0/10
+</b>
+
+🏙️ المناطق المفتوحة
+
+</div>
+
+
+<div class="stat">
+
+<b id="rank">
+-
+</b>
+
+🏆 المركز
+
+</div>
+
+
+</div>
+
 
 </section>
+
+
+<!-- =================================
+     الخريطة
+================================= -->
 
 <div class="map-scroll">
 
 <section class="map-frame">
 
-  <img
-    class="city-image"
-    src="city.jpg.png"
-    alt="خريطة مدينة رشاد">
 
-  <div class="city-overlay"></div>
+<img
 
-  <div class="city-title">
+id="cityBackground"
 
-    <strong id="mapCityName">
-      مدينة رشاد
-    </strong>
+class="city-image"
 
-    <small>
-      خريطة التوسع التفاعلية
-    </small>
+src="./city.jpg.png?v=4"
 
-  </div>
+alt="خريطة مدينة رشاد"
 
-  <div id="districts"></div>
+onerror="
+  if(!this.dataset.fallback){
+    this.dataset.fallback='1';
+    this.src='https://raw.githubusercontent.com/ealshaikhenas-ctrl/rashad-cities/main/city.jpg.png?v=4';
+  }else{
+    this.style.display='none';
+    document.getElementById('imageError').style.display='block';
+  }
+"
+>
+
+
+<div class="city-overlay"></div>
+
+
+<div
+id="imageError"
+style="
+display:none;
+position:absolute;
+z-index:40;
+top:45%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:15px 20px;
+border-radius:14px;
+color:#9b2929;
+box-shadow:0 8px 20px #0003;
+">
+
+تعذر تحميل صورة المدينة
+
+</div>
+
+
+<div class="city-title">
+
+<strong id="mapCityName">
+مدينة رشاد
+</strong>
+
+<small>
+خريطة التوسع التفاعلية
+</small>
+
+</div>
+
+
+<div id="districts"></div>
+
 
 </section>
 
 </div>
+
+
+<!-- =================================
+     سجل الإنجازات
+================================= -->
 
 <section class="log">
 
-  <h3>
-    📜 سجل إنجازات المدينة
-  </h3>
+<h3>
+📜 سجل إنجازات المدينة
+</h3>
 
-  <div id="log" class="log-grid">
 
-    <div class="entry">
-      جارٍ تحميل الإنجازات…
-    </div>
+<div
+id="log"
+class="log-grid">
 
-  </div>
-
-</section>
-
-</main>
-
-<div class="modal" id="modal">
-
-  <div class="modal-card">
-
-    <button
-      type="button"
-      onclick="closeModal()">
-      ×
-    </button>
-
-    <div id="modalBody"></div>
-
-  </div>
+<div class="entry">
+جارٍ تحميل الإنجازات…
+</div>
 
 </div>
 
+</section>
+
+
+</main>
+
+
+<!-- =================================
+     نافذة التفاصيل
+================================= -->
+
+<div
+class="modal"
+id="modal">
+
+<div class="modal-card">
+
+<button
+type="button"
+onclick="closeModal()">
+×
+</button>
+
+<div id="modalBody"></div>
+
+</div>
+
+</div>
+
+
 <script>
 
+
+/* =================================
+   روابط البيانات
+================================= */
+
 const CITY_CSV =
+
 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQOWF4Qdk1EUmvle_4PrdBEaUe-nupM4Fqw5TSQbQjD24gRHEU0NLiLck9sGrKQ70YrMQnDQNaC-V4f/pub?gid=1140060007&single=true&output=csv';
 
+
 const LOGS_CSV =
+
 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQOWF4Qdk1EUmvle_4PrdBEaUe-nupM4Fqw5TSQbQjD24gRHEU0NLiLck9sGrKQ70YrMQnDQNaC-V4f/pub?gid=34853546&single=true&output=csv';
 
-const params =
-  new URLSearchParams(
-    window.location.search
-  );
 
-const GROUP_ID =
-  params.get('group')
-  ||
-  'G01';
+/* =================================
+   تحديد المجموعة
+================================= */
+
+const params =
+new URLSearchParams(
+window.location.search
+);
+
+
+let GROUP_ID =
+
+(
+params.get('group')
+||
+'G01'
+)
+.trim()
+.toUpperCase();
+
+
+if(
+!/^G0[1-6]$/.test(
+GROUP_ID
+)
+){
+
+GROUP_ID =
+'G01';
+
+}
+
+
+/* =================================
+   الأيقونات
+================================= */
 
 const fallbackIcons = {
 
-  'مقر المدينة':'🏛️',
-  'حي الأسرة':'🏡',
-  'مركز الاستشارات':'💬',
-  'أكاديمية رشاد':'🎓',
-  'منطقة الشراكات':'🤝',
-  'مختبر الابتكار':'💡',
-  'حديقة الأثر':'🌱',
-  'برج التميز':'🏆',
-  'المنطقة المركزية':'🏙️',
-  'بوابة المملكة':'🗺️'
+'أمانة المدينة':
+'🏛️',
+
+'مقر المدينة':
+'🏛️',
+
+'حي الأسرة':
+'🏡',
+
+'مركز الاستشارات':
+'💬',
+
+'أكاديمية رشاد':
+'🎓',
+
+'منطقة الشراكات':
+'🤝',
+
+'مختبر الابتكار':
+'💡',
+
+'حديقة الأثر':
+'🌱',
+
+'برج التميز':
+'🏆',
+
+'المنطقة المركزية':
+'🏙️',
+
+'بوابة المملكة':
+'🗺️'
 
 };
 
+
+/* =================================
+   تنظيف النص
+================================= */
+
 function txt(
-  value,
-  fallback = ''
+value,
+fallback = ''
 ){
 
-  if(
-    value === undefined
-    ||
-    value === null
-    ||
-    String(value).trim() === ''
-  ){
-    return fallback;
-  }
+if(
 
-  return String(value).trim();
+value === undefined
+
+||
+
+value === null
+
+||
+
+String(value).trim() === ''
+
+){
+
+return fallback;
+
 }
+
+return String(value).trim();
+
+}
+
+
+/* =================================
+   حماية HTML
+================================= */
+
+function escapeHTML(value){
+
+return String(
+value ?? ''
+)
+
+.replaceAll(
+'&',
+'&amp;'
+)
+
+.replaceAll(
+'<',
+'&lt;'
+)
+
+.replaceAll(
+'>',
+'&gt;'
+)
+
+.replaceAll(
+'"',
+'&quot;'
+)
+
+.replaceAll(
+"'",
+'&#039;'
+);
+
+}
+
+
+/* =================================
+   تغيير الاسم القديم
+================================= */
+
+function normalizeAreaName(name){
+
+const clean =
+txt(
+name,
+'منطقة'
+);
+
+if(
+clean ===
+'مقر المدينة'
+){
+
+return
+'أمانة المدينة';
+
+}
+
+return clean;
+
+}
+
+
+/* =================================
+   قراءة CSV
+================================= */
 
 function parseCSV(text){
 
-  const rows = [];
+const rows = [];
 
-  let row = [];
-  let value = '';
-  let insideQuotes = false;
+let row = [];
 
-  for(let i = 0; i < text.length; i++){
+let value = '';
 
-    const char = text[i];
+let insideQuotes =
+false;
 
-    if(char === '"'){
 
-      if(
-        insideQuotes
-        &&
-        text[i + 1] === '"'
-      ){
-        value += '"';
-        i++;
-      }
-      else{
-        insideQuotes = !insideQuotes;
-      }
+for(
 
-    }
+let i = 0;
 
-    else if(
-      char === ','
-      &&
-      !insideQuotes
-    ){
+i < text.length;
 
-      row.push(value);
-      value = '';
+i++
 
-    }
+){
 
-    else if(
-      (
-        char === '\n'
-        ||
-        char === '\r'
-      )
-      &&
-      !insideQuotes
-    ){
+const char =
+text[i];
 
-      if(
-        char === '\r'
-        &&
-        text[i + 1] === '\n'
-      ){
-        i++;
-      }
 
-      row.push(value);
-      value = '';
+if(
+char === '"'
+){
 
-      if(
-        row.some(
-          cell =>
-            String(cell).trim() !== ''
-        )
-      ){
-        rows.push(row);
-      }
+if(
 
-      row = [];
+insideQuotes
 
-    }
+&&
 
-    else{
-      value += char;
-    }
+text[i + 1] === '"'
 
-  }
+){
 
-  row.push(value);
+value += '"';
 
-  if(
-    row.some(
-      cell =>
-        String(cell).trim() !== ''
-    )
-  ){
-    rows.push(row);
-  }
+i++;
 
-  return rows;
 }
+
+else{
+
+insideQuotes =
+!insideQuotes;
+
+}
+
+}
+
+
+else if(
+
+char === ','
+
+&&
+
+!insideQuotes
+
+){
+
+row.push(
+value
+);
+
+value = '';
+
+}
+
+
+else if(
+
+(
+char === '\n'
+
+||
+
+char === '\r'
+)
+
+&&
+
+!insideQuotes
+
+){
+
+if(
+
+char === '\r'
+
+&&
+
+text[i + 1] === '\n'
+
+){
+
+i++;
+
+}
+
+
+row.push(
+value
+);
+
+value = '';
+
+
+if(
+
+row.some(
+
+cell =>
+
+String(cell)
+.trim()
+!== ''
+
+)
+
+){
+
+rows.push(
+row
+);
+
+}
+
+
+row = [];
+
+}
+
+
+else{
+
+value += char;
+
+}
+
+}
+
+
+row.push(
+value
+);
+
+
+if(
+
+row.some(
+
+cell =>
+
+String(cell)
+.trim()
+!== ''
+
+)
+
+){
+
+rows.push(
+row
+);
+
+}
+
+
+return rows;
+
+}
+
+
+/* =================================
+   تحويل CSV إلى Objects
+================================= */
 
 function csvToObjects(text){
 
-  const rows =
-    parseCSV(text);
+const rows =
+parseCSV(
+text
+);
 
-  if(rows.length < 2){
-    return [];
-  }
 
-  const headers =
-    rows[0].map(
-      header =>
-        String(header).trim()
-    );
+if(
+rows.length < 2
+){
 
-  return rows
-    .slice(1)
-    .map(row => {
-
-      const object = {};
-
-      headers.forEach(
-        function(header,index){
-
-          object[header] =
-            row[index] !== undefined
-            ?
-            String(row[index]).trim()
-            :
-            '';
-
-        }
-      );
-
-      return object;
-    });
+return [];
 
 }
+
+
+const headers =
+
+rows[0].map(
+
+(header,index) => {
+
+let clean =
+
+String(header)
+.trim();
+
+
+if(
+index === 0
+){
+
+clean =
+
+clean.replace(
+/^\uFEFF/,
+''
+);
+
+}
+
+
+return clean;
+
+}
+
+);
+
+
+return
+
+rows
+.slice(1)
+
+.map(
+
+row => {
+
+const object = {};
+
+
+headers.forEach(
+
+(header,index) => {
+
+object[header] =
+
+row[index] !== undefined
+
+?
+
+String(
+row[index]
+)
+.trim()
+
+:
+
+'';
+
+}
+
+);
+
+
+return object;
+
+}
+
+);
+
+}
+
+
+/* =================================
+   تحميل CSV
+================================= */
 
 async function fetchCSV(url){
 
-  const finalUrl =
-    url
-    +
-    '&_='
-    +
-    Date.now();
+const finalUrl =
 
-  const response =
-    await fetch(
-      finalUrl,
-      {
-        cache:'no-store'
-      }
-    );
+url
 
-  if(!response.ok){
-    throw new Error(
-      'تعذر تحميل البيانات'
-    );
-  }
++
 
-  return await response.text();
+'&_='
+
++
+
+Date.now();
+
+
+const response =
+
+await fetch(
+
+finalUrl,
+
+{
+
+cache:
+'no-store'
+
 }
+
+);
+
+
+if(
+!response.ok
+){
+
+throw new Error(
+'تعذر تحميل البيانات المنشورة'
+);
+
+}
+
+
+return await response.text();
+
+}
+
+
+/* =================================
+   تحميل المدينة
+================================= */
 
 async function loadCity(){
 
-  try{
+try{
 
-    const [
-      cityText,
-      logsText
-    ] =
-    await Promise.all([
-      fetchCSV(CITY_CSV),
-      fetchCSV(LOGS_CSV)
-    ]);
 
-    const cityRows =
-      csvToObjects(
-        cityText
-      );
+const [
 
-    const logRows =
-      csvToObjects(
-        logsText
-      );
+cityText,
 
-    renderCity(
-      cityRows,
-      logRows
-    );
+logsText
 
-  }
-  catch(error){
-    showError(error);
-  }
+] =
+
+await Promise.all([
+
+fetchCSV(
+CITY_CSV
+),
+
+fetchCSV(
+LOGS_CSV
+)
+
+]);
+
+
+const cityRows =
+
+csvToObjects(
+cityText
+);
+
+
+const logRows =
+
+csvToObjects(
+logsText
+);
+
+
+renderCity(
+
+cityRows,
+
+logRows
+
+);
+
 
 }
+
+catch(error){
+
+showError(
+error
+);
+
+}
+
+}
+
+
+/* =================================
+   عرض المدينة
+================================= */
 
 function renderCity(
-  allCityRows,
-  allLogs
+
+allCityRows,
+
+allLogs
+
 ){
 
-  const areas =
-    allCityRows.filter(
-      row =>
-        txt(
-          row['GroupID']
-        )
-        ===
-        GROUP_ID
-    );
 
-  if(!areas.length){
+const areas =
 
-    throw new Error(
-      'لم يتم العثور على بيانات المجموعة '
-      +
-      GROUP_ID
-    );
+allCityRows.filter(
 
-  }
+row =>
 
-  const first =
-    areas[0];
+txt(
+row['GroupID']
+)
+.toUpperCase()
 
-  const cityNameValue =
-    txt(
-      first['اسم المدينة'],
-      'مدينة رشاد'
-    );
+===
 
-  const icon =
-    txt(
-      first['الشعار'],
-      '🏙️'
-    );
+GROUP_ID
 
-  const sloganValue =
-    txt(
-      first['العبارة'],
-      ''
-    );
+);
 
-  const totalKeys =
-    Number(
-      first['إجمالي المفاتيح']
-      ||
-      0
-    );
 
-  const rankValue =
-    txt(
-      first['المركز'],
-      '-'
-    );
+if(
+!areas.length
+){
 
-  const openedValue =
-    Number(
-      first['المناطق المفتوحة']
-      ||
-      0
-    );
+throw new Error(
 
-  let expansionValue =
-    txt(
-      first['نسبة التوسع'],
-      '0%'
-    );
+'لم يتم العثور على بيانات المجموعة '
 
-  if(
-    !expansionValue.includes('%')
-  ){
++
 
-    const number =
-      Number(
-        expansionValue
-      );
+GROUP_ID
 
-    if(!isNaN(number)){
-
-      expansionValue =
-        number <= 1
-        ?
-        Math.round(number * 100) + '%'
-        :
-        Math.round(number) + '%';
-
-    }
-
-  }
-
-  const label =
-    icon
-    +
-    ' '
-    +
-    cityNameValue;
-
-  document
-    .getElementById(
-      'cityName'
-    )
-    .textContent =
-      label;
-
-  document
-    .getElementById(
-      'mapCityName'
-    )
-    .textContent =
-      label;
-
-  document
-    .getElementById(
-      'slogan'
-    )
-    .textContent =
-      sloganValue;
-
-  document
-    .getElementById(
-      'keys'
-    )
-    .textContent =
-      totalKeys;
-
-  document
-    .getElementById(
-      'opened'
-    )
-    .textContent =
-      openedValue
-      +
-      '/'
-      +
-      areas.length;
-
-  document
-    .getElementById(
-      'rank'
-    )
-    .textContent =
-      rankValue;
-
-  document
-    .getElementById(
-      'expansionText'
-    )
-    .textContent =
-      expansionValue;
-
-  let percent =
-    parseFloat(
-      expansionValue
-        .replace(
-          '%',
-          ''
-        )
-    );
-
-  if(isNaN(percent)){
-    percent = 0;
-  }
-
-  document
-    .getElementById(
-      'progressBar'
-    )
-    .style.width =
-      Math.max(
-        0,
-        Math.min(
-          100,
-          percent
-        )
-      )
-      +
-      '%';
-
-  renderAreas(
-    areas
-  );
-
-  const groupLogs =
-    allLogs.filter(
-      row =>
-        txt(
-          row['GroupID']
-        )
-        ===
-        GROUP_ID
-    );
-
-  renderLogs(
-    groupLogs
-  );
+);
 
 }
+
+
+const first =
+areas[0];
+
+
+const cityNameValue =
+
+txt(
+
+first['اسم المدينة'],
+
+'مدينة رشاد'
+
+);
+
+
+const icon =
+
+txt(
+
+first['الشعار'],
+
+'🏙️'
+
+);
+
+
+const sloganValue =
+
+txt(
+
+first['العبارة'],
+
+''
+
+);
+
+
+const totalKeys =
+
+Number(
+
+first['إجمالي المفاتيح']
+
+||
+
+0
+
+);
+
+
+const rankValue =
+
+txt(
+
+first['المركز'],
+
+'-'
+
+);
+
+
+const openedValue =
+
+Number(
+
+first['المناطق المفتوحة']
+
+||
+
+0
+
+);
+
+
+let expansionValue =
+
+txt(
+
+first['نسبة التوسع'],
+
+'0%'
+
+);
+
+
+if(
+
+!expansionValue
+.includes('%')
+
+){
+
+const number =
+
+Number(
+expansionValue
+);
+
+
+if(
+!isNaN(number)
+){
+
+expansionValue =
+
+number <= 1
+
+?
+
+Math.round(
+number * 100
+)
++
+'%'
+
+:
+
+Math.round(
+number
+)
++
+'%';
+
+}
+
+}
+
+
+const label =
+
+icon
+
++
+
+' '
+
++
+
+cityNameValue;
+
+
+document
+.getElementById(
+'cityName'
+)
+.textContent =
+label;
+
+
+document
+.getElementById(
+'mapCityName'
+)
+.textContent =
+label;
+
+
+document
+.getElementById(
+'slogan'
+)
+.textContent =
+sloganValue;
+
+
+document
+.getElementById(
+'keys'
+)
+.textContent =
+totalKeys;
+
+
+document
+.getElementById(
+'opened'
+)
+.textContent =
+
+openedValue
+
++
+
+'/'
+
++
+
+Math.min(
+areas.length,
+10
+);
+
+
+document
+.getElementById(
+'rank'
+)
+.textContent =
+rankValue;
+
+
+document
+.getElementById(
+'expansionText'
+)
+.textContent =
+expansionValue;
+
+
+let percent =
+
+parseFloat(
+
+expansionValue
+.replace(
+'%',
+''
+)
+
+);
+
+
+if(
+isNaN(percent)
+){
+
+percent = 0;
+
+}
+
+
+document
+.getElementById(
+'progressBar'
+)
+.style.width =
+
+Math.max(
+
+0,
+
+Math.min(
+100,
+percent
+)
+
+)
+
++
+
+'%';
+
+
+renderAreas(
+areas
+);
+
+
+const groupLogs =
+
+allLogs.filter(
+
+row =>
+
+txt(
+row['GroupID']
+)
+.toUpperCase()
+
+===
+
+GROUP_ID
+
+);
+
+
+renderLogs(
+groupLogs
+);
+
+}
+
+
+/* =================================
+   رسم المناطق
+================================= */
 
 function renderAreas(
-  areas
+areas
 ){
 
-  const root =
-    document
-      .getElementById(
-        'districts'
-      );
+const root =
 
-  root.innerHTML =
-    areas
-      .slice(
-        0,
-        10
-      )
-      .map(
-        function(
-          area,
-          index
-        ){
+document
+.getElementById(
+'districts'
+);
 
-          const state =
-            txt(
-              area['الحالة']
-            );
 
-          const open =
-            state ===
-            'مفتوحة';
+root.innerHTML =
 
-          const name =
-            txt(
-              area['اسم المنطقة'],
-              'منطقة'
-            );
+areas
+.slice(
+0,
+10
+)
 
-          const areaIcon =
-            txt(
-              area['الأيقونة'],
-              fallbackIcons[
-                name
-              ]
-              ||
-              '🏢'
-            );
+.map(
 
-          const required =
-            Number(
-              area[
-                'المفاتيح المطلوبة'
-              ]
-              ||
-              0
-            );
+function(
+area,
+index
+){
 
-          const description =
-            txt(
-              area['الوصف'],
-              ''
-            );
+const state =
 
-          const safeArea = {
-            name:name,
-            icon:areaIcon,
-            required:required,
-            description:description,
-            state:state
-          };
+txt(
+area['الحالة']
+);
 
-          const encoded =
-            encodeURIComponent(
-              JSON.stringify(
-                safeArea
-              )
-            );
 
-          return `
-          <article
-            class="
-              hotspot
-              h${index + 1}
-              ${open ? 'open' : 'locked'}
-            "
-            onclick="
-              showArea(
-                decodeURIComponent(
-                  '${encoded}'
-                )
-              )
-            ">
+const open =
 
-            <div class="pin">
-              ${areaIcon}
-            </div>
+state ===
+'مفتوحة';
 
-            <div class="badge">
 
-              <h3>
-                ${name}
-              </h3>
+const originalName =
 
-              <small>
-                ${
-                  open
-                  ?
-                  'تم افتتاح المرفق'
-                  :
-                  'يتطلب '
-                  +
-                  required
-                  +
-                  ' مفتاح'
-                }
-              </small>
+txt(
+area['اسم المنطقة'],
+'منطقة'
+);
 
-              <div class="status">
-                ${
-                  open
-                  ?
-                  'مفتوحة ✓'
-                  :
-                  'مغلقة 🔒'
-                }
-              </div>
 
-            </div>
+const name =
 
-          </article>
-          `;
+normalizeAreaName(
+originalName
+);
 
-        }
 
-      )
-      .join('');
+const areaIcon =
+
+txt(
+
+area['الأيقونة'],
+
+fallbackIcons[
+name
+]
+
+||
+
+fallbackIcons[
+originalName
+]
+
+||
+
+'🏢'
+
+);
+
+
+const required =
+
+Number(
+
+area[
+'المفاتيح المطلوبة'
+]
+
+||
+
+0
+
+);
+
+
+const description =
+
+txt(
+
+area['الوصف'],
+
+''
+
+);
+
+
+const safeArea = {
+
+name:
+name,
+
+icon:
+areaIcon,
+
+required:
+required,
+
+description:
+description,
+
+state:
+state
+
+};
+
+
+const encoded =
+
+encodeURIComponent(
+
+JSON.stringify(
+safeArea
+)
+
+);
+
+
+return `
+
+<article
+
+class="
+hotspot
+h${index + 1}
+${open ? 'open' : 'locked'}
+"
+
+onclick="
+showArea(
+decodeURIComponent(
+'${encoded}'
+)
+)
+"
+>
+
+
+<div class="pin">
+
+${escapeHTML(areaIcon)}
+
+</div>
+
+
+<div class="badge">
+
+
+<h3>
+
+${escapeHTML(name)}
+
+</h3>
+
+
+<small>
+
+${
+
+open
+
+?
+
+'تم افتتاح المرفق'
+
+:
+
+'يتطلب '
+
++
+
+required
+
++
+
+' مفتاح'
 
 }
+
+</small>
+
+
+<div class="status">
+
+${
+
+open
+
+?
+
+'مفتوحة ✓'
+
+:
+
+'مغلقة 🔒'
+
+}
+
+</div>
+
+
+</div>
+
+
+</article>
+
+`;
+
+}
+
+)
+
+.join('');
+
+}
+
+
+/* =================================
+   الإنجازات
+================================= */
 
 function renderLogs(
-  logs
+logs
 ){
 
-  const root =
-    document
-      .getElementById(
-        'log'
-      );
+const root =
 
-  if(!logs.length){
+document
+.getElementById(
+'log'
+);
 
-    root.innerHTML = `
-      <div class="entry">
 
-        <b>
-          لم تُسجّل إنجازات بعد
-        </b>
+if(
+!logs.length
+){
 
-        <span>
-          المدينة تنتظر أول إنجاز ✨
-        </span>
+root.innerHTML = `
 
-      </div>
-    `;
+<div class="entry">
 
-    return;
-  }
+<b>
+لم تُسجّل إنجازات بعد
+</b>
 
-  const latest =
-    logs
-      .slice()
-      .reverse()
-      .slice(
-        0,
-        12
-      );
+<span>
+المدينة تنتظر أول إنجاز ✨
+</span>
 
-  root.innerHTML =
-    latest.map(
-      function(item){
+</div>
 
-        const description =
-          txt(
-            item['الوصف'],
-            'إنجاز جديد'
-          );
+`;
 
-        const keys =
-          Number(
-            item['المفاتيح']
-            ||
-            0
-          );
-
-        const date =
-          txt(
-            item['التاريخ'],
-            ''
-          );
-
-        return `
-        <div class="entry">
-
-          <b>
-            ${description}
-          </b>
-
-          <span>
-            +${keys} 🔑
-          </span>
-
-          ${
-            date
-            ?
-            `<div
-              style="
-                margin-top:4px;
-                font-size:11px;
-                color:#7a858c;
-              ">
-              ${date}
-            </div>`
-            :
-            ''
-          }
-
-        </div>
-        `;
-
-      }
-
-    ).join('');
+return;
 
 }
+
+
+const latest =
+
+logs
+.slice()
+.reverse()
+.slice(
+0,
+12
+);
+
+
+root.innerHTML =
+
+latest.map(
+
+function(item){
+
+const description =
+
+txt(
+
+item['الوصف'],
+
+'إنجاز جديد'
+
+);
+
+
+const keys =
+
+Number(
+
+item['المفاتيح']
+
+||
+
+0
+
+);
+
+
+const date =
+
+txt(
+
+item['التاريخ'],
+
+''
+
+);
+
+
+return `
+
+<div class="entry">
+
+
+<b>
+
+${escapeHTML(description)}
+
+</b>
+
+
+<span>
+
++${keys}
+🔑
+
+</span>
+
+
+${
+
+date
+
+?
+
+`
+
+<div
+style="
+margin-top:4px;
+font-size:11px;
+color:#7a858c;
+">
+
+${escapeHTML(date)}
+
+</div>
+
+`
+
+:
+
+''
+
+}
+
+
+</div>
+
+`;
+
+}
+
+)
+
+.join('');
+
+}
+
+
+/* =================================
+   تفاصيل المنطقة
+================================= */
 
 function showArea(
-  json
+json
 ){
 
-  try{
+try{
 
-    const area =
-      JSON.parse(
-        json
-      );
 
-    const open =
-      txt(
-        area.state
-      )
-      ===
-      'مفتوحة';
+const area =
 
-    document
-      .getElementById(
-        'modalBody'
-      )
-      .innerHTML = `
+JSON.parse(
+json
+);
 
-      <div
-        style="
-          font-size:54px;
-        ">
-        ${txt(area.icon,'🏢')}
-      </div>
 
-      <h2>
-        ${txt(area.name,'منطقة')}
-      </h2>
+const open =
 
-      <p>
-        <b>
-          الحالة:
-        </b>
-        ${
-          open
-          ?
-          'مفتوحة ✓'
-          :
-          'مغلقة 🔒'
-        }
-      </p>
+txt(
+area.state
+)
 
-      <p>
-        <b>
-          متطلبات الافتتاح:
-        </b>
-        ${
-          Number(
-            area.required
-            ||
-            0
-          )
-        }
-        مفتاح
-      </p>
+===
 
-      <p>
-        ${txt(area.description,'')}
-      </p>
-    `;
+'مفتوحة';
 
-    document
-      .getElementById(
-        'modal'
-      )
-      .classList
-      .add(
-        'show'
-      );
 
-  }
-  catch(error){
-    console.error(error);
-  }
+document
+.getElementById(
+'modalBody'
+)
+.innerHTML = `
+
+
+<div
+style="
+font-size:54px;
+">
+
+${escapeHTML(
+txt(
+area.icon,
+'🏢'
+)
+)}
+
+</div>
+
+
+<h2>
+
+${escapeHTML(
+txt(
+area.name,
+'منطقة'
+)
+)}
+
+</h2>
+
+
+<p>
+
+<b>
+الحالة:
+</b>
+
+${
+
+open
+
+?
+
+'مفتوحة ✓'
+
+:
+
+'مغلقة 🔒'
 
 }
+
+</p>
+
+
+<p>
+
+<b>
+متطلبات الافتتاح:
+</b>
+
+${
+
+Number(
+area.required
+||
+0
+)
+
+}
+
+مفتاح
+
+</p>
+
+
+<p>
+
+${
+
+escapeHTML(
+txt(
+area.description,
+''
+)
+)
+
+}
+
+</p>
+
+`;
+
+
+document
+.getElementById(
+'modal'
+)
+.classList
+.add(
+'show'
+);
+
+
+}
+
+catch(error){
+
+console.error(
+error
+);
+
+}
+
+}
+
+
+/* =================================
+   إغلاق النافذة
+================================= */
 
 function closeModal(){
 
-  document
-    .getElementById(
-      'modal'
-    )
-    .classList
-    .remove(
-      'show'
-    );
+document
+.getElementById(
+'modal'
+)
+.classList
+.remove(
+'show'
+);
 
 }
+
 
 document
-  .getElementById(
-    'modal'
-  )
-  .addEventListener(
-    'click',
-    function(event){
+.getElementById(
+'modal'
+)
+.addEventListener(
 
-      if(
-        event.target
-        ===
-        event.currentTarget
-      ){
-        closeModal();
-      }
+'click',
 
-    }
-  );
+function(event){
 
-function showError(
-  error
+if(
+
+event.target
+
+===
+
+event.currentTarget
+
 ){
 
-  const box =
-    document
-      .getElementById(
-        'loadError'
-      );
-
-  box.style.display =
-    'block';
-
-  box.textContent =
-    'تعذر تحميل بيانات المدينة: '
-    +
-    (
-      error
-      &&
-      error.message
-      ?
-      error.message
-      :
-      error
-    );
+closeModal();
 
 }
+
+}
+
+);
+
+
+/* =================================
+   الخطأ
+================================= */
+
+function showError(
+error
+){
+
+const box =
+
+document
+.getElementById(
+'loadError'
+);
+
+
+box.style.display =
+'block';
+
+
+box.textContent =
+
+'تعذر تحميل بيانات المدينة: '
+
++
+
+(
+
+error
+&&
+error.message
+
+?
+
+error.message
+
+:
+
+error
+
+);
+
+}
+
+
+/* =================================
+   تشغيل النظام
+================================= */
 
 loadCity();
 
+
 </script>
 
+
 </body>
+
 </html>
